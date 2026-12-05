@@ -2,7 +2,7 @@ name: Aggiorna statistiche BGG e pubblica
 
 on:
   schedule:
-    - cron: "*/30 * * * *"   # ogni 30 minuti (GitHub a volte ritarda qualche minuto)
+    - cron: "23 * * * *"   # una volta l'ora
   workflow_dispatch:
   push:
     branches: [main]

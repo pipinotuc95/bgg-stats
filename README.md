@@ -32,4 +32,4 @@ lo converte e pubblica il sito. Con `BGG_TOKEN` impostato il file non serve più
 Il bookmarklet `tools/statistiche-live.js`, cliccato su boardgamegeek.com da loggati, scarica
 tutte le partite e apre il sito con i dati di quel momento. I dati passano nel link, solo nel
 browser, e restano salvati in quel browser (pulsante "Dati pubblicati" per tornare a quelli su GitHub).
-Con `BGG_TOKEN` impostato, la GitHub Action aggiorna il sito pubblico ogni 30 minuti.
+Con `BGG_TOKEN` impostato, la GitHub Action aggiorna il sito pubblico una volta l'ora.
