@@ -116,10 +116,11 @@
   }
 
   /* ---------- calcoli ---------- */
-  const plays = key => DATA.plays.filter(p => (!key || p.game === key) && !p.incomplete && (!state.year || p.date.startsWith(state.year)));
+  const plays = key => DATA.plays.filter(p => (!key || p.game === key) && !p.incomplete && qty(p) > 0 && (!state.year || p.date.startsWith(state.year)));
   const periodo = () => state.year ? `nel ${state.year}` : "negli ultimi 12 mesi";
   const calTitle = () => state.year ? `Calendario ${state.year}` : "Calendario degli ultimi 12 mesi";
-  const qty = p => p.quantity || 1;
+  // quantità 0 = partita di un'espansione già contata nella partita del gioco base: non conta
+  const qty = p => p.quantity ?? 1;
   const sumQ = l => l.reduce((a, p) => a + qty(p), 0);
 
   function playerStats(list) {
@@ -264,7 +265,7 @@
     }).join("");
     const fav = CONFIG.games.map(g => ({ g, n: sumQ(plays(g.key)) })).sort((a, b) => b.n - a.n)[0];
     const ps = playerStats(all);
-    const others = Object.entries(DATA.others || {}).sort((a, b) => b[1] - a[1]);
+    const others = Object.entries(DATA.others || {}).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]);
 
     v.innerHTML = `
       <section class="hero" style="--c:var(--g1)" data-icon="🎲">
