@@ -1,6 +1,6 @@
 {
  "username": "THE_B",
- "updated": "2026-12-06T18:09:09+00:00",
+ "updated": "2026-12-09T01:57:49+00:00",
  "plays": [
   {
    "id": 80751125,
@@ -25577,6 +25577,344 @@
      "start": ""
     }
    ]
+  },
+  {
+   "id": 121885809,
+   "date": "2026-12-08",
+   "quantity": 1,
+   "length": 19,
+   "incomplete": false,
+   "location": "",
+   "game": "tresette",
+   "bggName": "Tressette",
+   "bggId": 183474,
+   "comments": "",
+   "players": [
+    {
+     "name": "THE_B",
+     "username": "",
+     "score": "31",
+     "win": false,
+     "color": "Team 1",
+     "start": "start player"
+    },
+    {
+     "name": "Giulia",
+     "username": "",
+     "score": "31",
+     "win": false,
+     "color": "Team 1",
+     "start": ""
+    },
+    {
+     "name": "Christian",
+     "username": "",
+     "score": "42",
+     "win": true,
+     "color": "Team 2",
+     "start": ""
+    },
+    {
+     "name": "Nicola",
+     "username": "",
+     "score": "42",
+     "win": true,
+     "color": "Team 2",
+     "start": ""
+    }
+   ]
+  },
+  {
+   "id": 121886411,
+   "date": "2026-12-08",
+   "quantity": 1,
+   "length": 16,
+   "incomplete": false,
+   "location": "",
+   "game": "briscola",
+   "bggName": "Briscola",
+   "bggId": 11733,
+   "comments": "",
+   "players": [
+    {
+     "name": "THE_B",
+     "username": "",
+     "score": "0",
+     "win": false,
+     "color": "Team 1",
+     "start": "start player"
+    },
+    {
+     "name": "Giulia",
+     "username": "",
+     "score": "0",
+     "win": false,
+     "color": "Team 1",
+     "start": ""
+    },
+    {
+     "name": "Christian",
+     "username": "",
+     "score": "3",
+     "win": true,
+     "color": "Team 2",
+     "start": ""
+    },
+    {
+     "name": "Nicola",
+     "username": "",
+     "score": "3",
+     "win": true,
+     "color": "Team 2",
+     "start": ""
+    }
+   ]
+  },
+  {
+   "id": 121887055,
+   "date": "2026-12-08",
+   "quantity": 1,
+   "length": 20,
+   "incomplete": false,
+   "location": "",
+   "game": "tresette",
+   "bggName": "Tressette",
+   "bggId": 183474,
+   "comments": "",
+   "players": [
+    {
+     "name": "THE_B",
+     "username": "",
+     "score": "28",
+     "win": false,
+     "color": "Team 1",
+     "start": "start player"
+    },
+    {
+     "name": "Giulia",
+     "username": "",
+     "score": "45",
+     "win": true,
+     "color": "Team 2",
+     "start": ""
+    },
+    {
+     "name": "Christian",
+     "username": "",
+     "score": "28",
+     "win": false,
+     "color": "Team 1",
+     "start": ""
+    },
+    {
+     "name": "Nicola",
+     "username": "",
+     "score": "45",
+     "win": true,
+     "color": "Team 2",
+     "start": ""
+    }
+   ]
+  },
+  {
+   "id": 121887511,
+   "date": "2026-12-08",
+   "quantity": 1,
+   "length": 14,
+   "incomplete": false,
+   "location": "",
+   "game": "briscola",
+   "bggName": "Briscola",
+   "bggId": 11733,
+   "comments": "",
+   "players": [
+    {
+     "name": "THE_B",
+     "username": "",
+     "score": "1",
+     "win": false,
+     "color": "Team 1",
+     "start": "start player"
+    },
+    {
+     "name": "Giulia",
+     "username": "",
+     "score": "3",
+     "win": true,
+     "color": "Team 2",
+     "start": ""
+    },
+    {
+     "name": "Christian",
+     "username": "",
+     "score": "1",
+     "win": false,
+     "color": "Team 1",
+     "start": ""
+    },
+    {
+     "name": "Nicola",
+     "username": "",
+     "score": "3",
+     "win": true,
+     "color": "Team 2",
+     "start": ""
+    }
+   ]
+  },
+  {
+   "id": 121887763,
+   "date": "2026-12-08",
+   "quantity": 1,
+   "length": 20,
+   "incomplete": false,
+   "location": "",
+   "game": "tresette",
+   "bggName": "Tressette",
+   "bggId": 183474,
+   "comments": "",
+   "players": [
+    {
+     "name": "THE_B",
+     "username": "",
+     "score": "41",
+     "win": false,
+     "color": "Team 1",
+     "start": "start player"
+    },
+    {
+     "name": "Giulia",
+     "username": "",
+     "score": "42",
+     "win": true,
+     "color": "Team 2",
+     "start": ""
+    },
+    {
+     "name": "Christian",
+     "username": "",
+     "score": "42",
+     "win": true,
+     "color": "Team 2",
+     "start": ""
+    },
+    {
+     "name": "Nicola",
+     "username": "",
+     "score": "41",
+     "win": false,
+     "color": "Team 1",
+     "start": ""
+    }
+   ]
+  },
+  {
+   "id": 121889419,
+   "date": "2026-12-08",
+   "quantity": 1,
+   "length": 22,
+   "incomplete": false,
+   "location": "",
+   "game": "ciapano",
+   "bggName": "Ciapanò",
+   "bggId": 181309,
+   "comments": "",
+   "players": [
+    {
+     "name": "THE_B",
+     "username": "",
+     "score": "18",
+     "win": true,
+     "color": "",
+     "start": ""
+    },
+    {
+     "name": "Giulia",
+     "username": "",
+     "score": "35",
+     "win": false,
+     "color": "",
+     "start": ""
+    },
+    {
+     "name": "Christian",
+     "username": "",
+     "score": "25",
+     "win": false,
+     "color": "",
+     "start": ""
+    },
+    {
+     "name": "Nicola",
+     "username": "",
+     "score": "51",
+     "win": false,
+     "color": "",
+     "start": "start player"
+    },
+    {
+     "name": "Francesca",
+     "username": "",
+     "score": "39",
+     "win": false,
+     "color": "",
+     "start": ""
+    }
+   ]
+  },
+  {
+   "id": 121889718,
+   "date": "2026-12-08",
+   "quantity": 1,
+   "length": 12,
+   "incomplete": false,
+   "location": "",
+   "game": "ciapano",
+   "bggName": "Ciapanò",
+   "bggId": 181309,
+   "comments": "",
+   "players": [
+    {
+     "name": "THE_B",
+     "username": "",
+     "score": "19",
+     "win": false,
+     "color": "",
+     "start": ""
+    },
+    {
+     "name": "Giulia",
+     "username": "",
+     "score": "46",
+     "win": false,
+     "color": "",
+     "start": ""
+    },
+    {
+     "name": "Christian",
+     "username": "",
+     "score": "11",
+     "win": true,
+     "color": "",
+     "start": ""
+    },
+    {
+     "name": "Nicola",
+     "username": "",
+     "score": "15",
+     "win": false,
+     "color": "",
+     "start": ""
+    },
+    {
+     "name": "Francesca",
+     "username": "",
+     "score": "18",
+     "win": false,
+     "color": "",
+     "start": "start player"
+    }
+   ]
   }
  ],
  "others": {
@@ -25601,6 +25939,7 @@
   "Munchkin Legends": 3,
   "Sipario": 3,
   "Shit Happens": 3,
+  "That's Not a Hat": 2,
   "Monopoly F1": 2,
   "Dixit: Odyssey": 2,
   "RisiKo!": 2,
