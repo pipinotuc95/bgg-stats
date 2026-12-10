@@ -1,6 +1,6 @@
 {
  "username": "THE_B",
- "updated": "2026-12-09T01:57:49+00:00",
+ "updated": "2026-12-10T23:12:51+00:00",
  "plays": [
   {
    "id": 80751125,
@@ -25575,6 +25575,228 @@
      "win": false,
      "color": "Team 2",
      "start": ""
+    }
+   ]
+  },
+  {
+   "id": 121937005,
+   "date": "2026-11-29",
+   "quantity": 1,
+   "length": 20,
+   "incomplete": false,
+   "location": "",
+   "game": "tresette",
+   "bggName": "Tressette",
+   "bggId": 183474,
+   "comments": "",
+   "players": [
+    {
+     "name": "Giulia",
+     "username": "",
+     "score": "22",
+     "win": false,
+     "color": "Team 2",
+     "start": "start player"
+    },
+    {
+     "name": "Christian",
+     "username": "",
+     "score": "42",
+     "win": true,
+     "color": "Team 1",
+     "start": ""
+    },
+    {
+     "name": "Nicola",
+     "username": "",
+     "score": "22",
+     "win": false,
+     "color": "Team 2",
+     "start": "start player"
+    },
+    {
+     "name": "Alberto",
+     "username": "",
+     "score": "42",
+     "win": true,
+     "color": "Team 1",
+     "start": ""
+    }
+   ]
+  },
+  {
+   "id": 121937014,
+   "date": "2026-11-29",
+   "quantity": 1,
+   "length": 25,
+   "incomplete": false,
+   "location": "",
+   "game": "briscola",
+   "bggName": "Briscola",
+   "bggId": 11733,
+   "comments": "",
+   "players": [
+    {
+     "name": "Giulia",
+     "username": "",
+     "score": "3",
+     "win": true,
+     "color": "Team 2",
+     "start": "start player"
+    },
+    {
+     "name": "Christian",
+     "username": "",
+     "score": "2",
+     "win": false,
+     "color": "Team 1",
+     "start": ""
+    },
+    {
+     "name": "Nicola",
+     "username": "",
+     "score": "3",
+     "win": true,
+     "color": "Team 2",
+     "start": "start player"
+    },
+    {
+     "name": "Alberto",
+     "username": "",
+     "score": "2",
+     "win": false,
+     "color": "Team 1",
+     "start": ""
+    }
+   ]
+  },
+  {
+   "id": 121937029,
+   "date": "2026-11-29",
+   "quantity": 1,
+   "length": 28,
+   "incomplete": false,
+   "location": "",
+   "game": "tresette",
+   "bggName": "Tressette",
+   "bggId": 183474,
+   "comments": "",
+   "players": [
+    {
+     "name": "Giulia",
+     "username": "",
+     "score": "41",
+     "win": false,
+     "color": "Team 2",
+     "start": "start player"
+    },
+    {
+     "name": "Christian",
+     "username": "",
+     "score": "43",
+     "win": true,
+     "color": "Team 1",
+     "start": ""
+    },
+    {
+     "name": "Nicola",
+     "username": "",
+     "score": "43",
+     "win": true,
+     "color": "Team 1",
+     "start": ""
+    },
+    {
+     "name": "Alberto",
+     "username": "",
+     "score": "41",
+     "win": false,
+     "color": "Team 2",
+     "start": "start player"
+    }
+   ]
+  },
+  {
+   "id": 121937047,
+   "date": "2026-11-29",
+   "quantity": 1,
+   "length": 26,
+   "incomplete": false,
+   "location": "",
+   "game": "briscola",
+   "bggName": "Briscola",
+   "bggId": 11733,
+   "comments": "",
+   "players": [
+    {
+     "name": "Giulia",
+     "username": "",
+     "score": "2",
+     "win": false,
+     "color": "Team 2",
+     "start": "start player"
+    },
+    {
+     "name": "Christian",
+     "username": "",
+     "score": "3",
+     "win": true,
+     "color": "Team 1",
+     "start": ""
+    },
+    {
+     "name": "Nicola",
+     "username": "",
+     "score": "3",
+     "win": true,
+     "color": "Team 1",
+     "start": ""
+    },
+    {
+     "name": "Alberto",
+     "username": "",
+     "score": "2",
+     "win": false,
+     "color": "Team 2",
+     "start": "start player"
+    }
+   ]
+  },
+  {
+   "id": 121937057,
+   "date": "2026-11-30",
+   "quantity": 1,
+   "length": 20,
+   "incomplete": false,
+   "location": "",
+   "game": "briscola",
+   "bggName": "Briscola",
+   "bggId": 11733,
+   "comments": "",
+   "players": [
+    {
+     "name": "Giulia",
+     "username": "",
+     "score": "2",
+     "win": false,
+     "color": "",
+     "start": ""
+    },
+    {
+     "name": "Christian",
+     "username": "",
+     "score": "0",
+     "win": false,
+     "color": "",
+     "start": ""
+    },
+    {
+     "name": "Nicola",
+     "username": "",
+     "score": "3",
+     "win": true,
+     "color": "",
+     "start": "start player"
     }
    ]
   },
