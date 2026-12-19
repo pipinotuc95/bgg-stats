@@ -1,6 +1,6 @@
 {
  "username": "THE_B",
- "updated": "2026-12-10T23:12:51+00:00",
+ "updated": "2026-12-19T22:23:26+00:00",
  "plays": [
   {
    "id": 80751125,
@@ -26135,6 +26135,44 @@
      "win": false,
      "color": "",
      "start": "start player"
+    }
+   ]
+  },
+  {
+   "id": 122272981,
+   "date": "2026-12-19",
+   "quantity": 1,
+   "length": 31,
+   "incomplete": false,
+   "location": "",
+   "game": "carcassonne",
+   "bggName": "Carcassonne: 25th Anniversary Edition",
+   "bggId": 482393,
+   "comments": "",
+   "players": [
+    {
+     "name": "THE_B",
+     "username": "",
+     "score": "107",
+     "win": false,
+     "color": "",
+     "start": "start player"
+    },
+    {
+     "name": "Francesca",
+     "username": "",
+     "score": "126",
+     "win": true,
+     "color": "",
+     "start": ""
+    },
+    {
+     "name": "Michele C.",
+     "username": "",
+     "score": "103",
+     "win": false,
+     "color": "",
+     "start": ""
     }
    ]
   }
