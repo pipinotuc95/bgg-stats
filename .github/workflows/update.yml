@@ -38,6 +38,11 @@ jobs:
           git add data/plays.json
           if git diff --cached --quiet -I '"updated"'; then echo "changed=false" >> "$GITHUB_OUTPUT"; git reset -q
           else git commit -m "Aggiorna partite BGG" && git push && echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Versione dei file (i browser scaricano sempre quella nuova)
+        run: |
+          V=$(git rev-parse --short HEAD)
+          sed -i "s|href=\"style.css\"|href=\"style.css?v=$V\"|; s|src=\"app.js\"|src=\"app.js?v=$V\"|" index.html
+          grep -n "?v=" index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
