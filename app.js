@@ -288,7 +288,9 @@
     const tiles = CONFIG.games.map(g => {
       const l = scope(plays(g.key)), n = sumQ(l), bm = countBy(l, p => p.date.slice(0, 7));
       const sp = last12.map(k => bm.get(k) || 0), mx = Math.max(1, ...sp);
-      const top = playerStats(l).filter(s => s.games >= Math.max(3, Math.ceil(n * .05))).sort((a, b) => b.rate - a.rate)[0];
+      // il re del gioco tra i giocatori scelti (tutti se nessuno è scelto); chi ha poche partite conta solo se non c'è altri
+      const ps = playerStats(l).filter(s => showP(s.name)).sort((a, b) => b.rate - a.rate || b.games - a.games);
+      const top = ps.find(s => s.games >= Math.max(3, Math.ceil(n * .05))) || (selSet().size ? ps[0] : undefined);
       return `<button class="card gtile${n ? "" : " zero"}" data-k="${g.key}" style="--c:${gameVar(g.key)}">
         <div class="ic">${g.icon}</div><div class="nm">${esc(g.label)}</div>
         <div class="num">${fmtInt(n)}<small>partite</small></div>
