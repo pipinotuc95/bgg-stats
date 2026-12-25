@@ -211,11 +211,22 @@
     $("#tabs").innerHTML = tabs.map(t => `<button class="tab${t.key === state.tab ? " active" : ""}" data-k="${t.key}" ${t.c ? `style="--c:${t.c}"` : ""}>
       <span>${t.icon}</span>${esc(t.label)}${t.n !== undefined ? `<span class="n">${t.n}</span>` : ""}</button>`).join("");
     $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => go(b.dataset.k));
-    const act = $("#tabs .active"); if (act) $("#tabs").scrollLeft = act.offsetLeft - 16;
+    const cur = tabs.find(t => t.key === state.tab), inGame = !["overview", "pairs"].includes(state.tab);
+    $("#bottomNav").innerHTML = `
+      <button class="bn${state.tab === "overview" ? " on" : ""}" data-k="overview"><span class="bi">📊</span>Panoramica</button>
+      <button class="bn${inGame ? " on" : ""}" id="bnGames" ${inGame ? `style="--c:${cur.c}"` : ""}><span class="bi">${inGame ? cur.icon : "🎲"}</span>${inGame ? esc(cur.label) : "Giochi"}</button>
+      <button class="bn${state.tab === "pairs" ? " on" : ""}" data-k="pairs"><span class="bi">🤝</span>Coppie</button>`;
+    $("#sheetGrid").innerHTML = tabs.filter(t => t.n !== undefined).map(t => `<button class="sg${t.key === state.tab ? " on" : ""}" data-k="${t.key}" style="--c:${t.c}">
+      <span class="sg-ic">${t.icon}</span><span class="sg-nm">${esc(t.label)}</span><span class="sg-n">${t.n} partite</span></button>`).join("");
+    const sheet = $("#sheet");
+    $("#bottomNav").querySelectorAll(".bn[data-k]").forEach(b => b.onclick = () => go(b.dataset.k));
+    $("#bnGames").onclick = () => { sheet.hidden = false; };
+    sheet.onclick = e => { if (e.target === sheet || e.target.closest(".sheet-close")) sheet.hidden = true; };
+    $("#sheetGrid").querySelectorAll(".sg").forEach(b => b.onclick = () => { sheet.hidden = true; go(b.dataset.k); });
 
     const years = [...new Set(DATA.plays.map(p => p.date.slice(0, 4)))].sort().reverse();
     if (state.year && !years.includes(state.year)) state.year = "";
-    $("#yearSel").innerHTML = `<option value="">📅 Tutti gli anni</option>` + years.map(y => `<option value="${y}" ${y === state.year ? "selected" : ""}>📅 ${y}</option>`).join("");
+    $("#yearSel").innerHTML = `<option value="">📅 ${isPhone() ? "Tutti" : "Tutti gli anni"}</option>` + years.map(y => `<option value="${y}" ${y === state.year ? "selected" : ""}>📅 ${y}</option>`).join("");
     $("#yearSel").onchange = e => { state.year = e.target.value; save(); render(); };
 
     const v = $("#view");
@@ -229,11 +240,20 @@
       set.has(nm) ? set.delete(nm) : set.add(nm);
       state.players = [...set]; if (set.size < 2) state.together = false; keep();
     });
+    v.querySelector(".pfilter")?.addEventListener("toggle", e => { state.pfOpen = e.target.open; });
     $("#pfClear")?.addEventListener("click", () => { state.players = []; state.together = false; keep(); });
     $("#pfTogether")?.addEventListener("change", e => { state.together = e.target.checked; keep(); });
     v.querySelectorAll("th[data-sort]").forEach(th => th.onclick = () => { state.sort = th.dataset.sort; save(); const y = scrollY; render(); scrollTo(0, y); });
   }
   function go(k) { state.tab = k; save(); render(); window.scrollTo({ top: 0 }); }
+
+  /** Cerchio colorato con le iniziali: il colore dipende dal nome, quindi è sempre lo stesso per la stessa persona. */
+  function avatar(name) {
+    let h = 0; for (const ch of name) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+    const ini = name.replace(/\(.*?\)/g, "").trim().split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase() || "?";
+    return `<span class="av" style="--av:var(--g${(h % 8) + 1})" aria-hidden="true">${esc(ini)}</span>`;
+  }
+  const isPhone = () => matchMedia("(max-width: 760px)").matches;
 
   const kpi = (icon, l, v, s = "", c = "") => `<div class="kpi" ${c ? `style="--c:${c}"` : ""}><div class="l">${icon} ${l}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ""}</div>`;
 
@@ -321,8 +341,10 @@
     const chip = st => `<button class="pchip${sel.has(st.name) ? " on" : ""}" data-p="${esc(st.name)}" title="${st.games} partite">${esc(st.name)}<span class="n">${st.games}</span></button>`;
     const top = cands.slice(0, 14), rest = cands.slice(14);
     const missing = [...sel].filter(nm => !cands.some(st => st.name === nm));
-    return `<div class="card pfilter" style="--c:${color}">
-      <div class="pf-head"><h3 style="margin:0">👥 Giocatori <span class="muted" style="text-transform:none;letter-spacing:0">· ${sel.size ? `${sel.size} scelti` : "tutti (clicca i nomi per sceglierne alcuni)"}</span></h3>
+    const open = !isPhone() || sel.size > 0 || state.pfOpen;
+    return `<details class="card pfilter" style="--c:${color}" ${open ? "open" : ""}>
+      <summary class="pf-sum"><span class="pf-title">👥 Giocatori</span><span class="muted pf-state">${sel.size ? esc([...sel].join(", ")) : (isPhone() ? "tutti · tocca per scegliere" : "tutti · clicca i nomi per sceglierne alcuni")}</span><span class="pf-caret">▾</span></summary>
+      <div class="pf-head">
         <div class="pf-actions">
           <label class="tog${sel.size < 2 ? " off" : ""}" title="${sel.size < 2 ? "Scegli almeno 2 giocatori" : ""}"><input type="checkbox" id="pfTogether" ${state.together ? "checked" : ""} ${sel.size < 2 ? "disabled" : ""}> solo partite giocate insieme</label>
           ${sel.size ? `<button class="btn" id="pfClear">Mostra tutti</button>` : ""}
@@ -330,7 +352,7 @@
       <div class="chips-row">${top.map(chip).join("")}</div>
       ${rest.length ? `<details ${rest.some(st => sel.has(st.name)) ? "open" : ""}><summary>+ altri ${rest.length} giocatori</summary><div class="chips-row">${rest.map(chip).join("")}</div></details>` : ""}
       ${missing.length ? `<p class="note">Scelti ma senza partite qui: ${missing.map(esc).join(", ")}</p>` : ""}
-    </div>`;
+    </details>`;
   }
 
   function playersTable(stats, withScore = true, color = "var(--accent)", minGames = 1) {
@@ -341,13 +363,14 @@
     const rows = sortStats(stats, minGames);
     const below = s => state.sort === "rate" && s.games < minGames;
     const medal = (s, i) => below(s) ? '<span class="rank">–</span>' : ["🥇", "🥈", "🥉"][i] || `<span class="rank">${i + 1}</span>`;
-    const th = (k, label) => `<th class="num sortable${state.sort === k ? " on" : ""}" data-sort="${k}" title="Ordina per ${label}">${label}${state.sort === k ? " ▼" : ""}</th>`;
-    return `<div class="table-wrap" style="--c:${color}"><table><thead><tr><th>Giocatore</th>${th("games", "Partite")}${th("wins", "Vittorie")}${th("rate", "% vitt.")}<th></th>
-      ${withScore ? th("avg", "Punti medi") + th("best", "Record") : ""}<th>Ultima</th></tr></thead><tbody>
-      ${rows.map((s, i) => `<tr class="${below(s) ? "dim" : ""}"><td>${medal(s, i)} ${esc(s.name)}</td><td class="num">${fmtInt(s.games)}</td><td class="num">${fmtInt(s.wins)}</td><td class="num"><strong>${pct(s.wins, s.games)}</strong></td>
-        <td style="width:18%"><div class="bar"><i style="width:${s.rate * 100}%"></i></div></td>
-        ${withScore ? `<td class="num">${fmtDec(s.avg)}</td><td class="num">${s.best === null ? "—" : fmtDec(s.best)}</td>` : ""}
-        <td>${fmtDate(s.last)}</td></tr>`).join("")}</tbody></table></div>
+    const SHORT = { games: "P.", wins: "V.", rate: "%" };
+    const th = (k, label) => `<th class="num sortable${state.sort === k ? " on" : ""}" data-sort="${k}" title="Ordina per ${label}">${SHORT[k] ? `<span class="hide-m">${label}</span><span class="only-m">${SHORT[k]}</span>` : label}${state.sort === k ? " ▼" : ""}</th>`;
+    return `<div class="table-wrap" style="--c:${color}"><table><thead><tr><th>Giocatore</th>${th("games", "Partite")}${th("wins", "Vittorie")}${th("rate", "% vitt.")}<th class="hide-m"></th>
+      ${withScore ? th("avg", "Punti medi").replace('class="num', 'class="hide-m num') + th("best", "Record").replace('class="num', 'class="hide-m num') : ""}<th class="hide-m">Ultima</th></tr></thead><tbody>
+      ${rows.map((s, i) => `<tr class="${below(s) ? "dim" : ""}"><td><span class="who-cell">${medal(s, i)}${avatar(s.name)}<span class="nm">${esc(s.name)}</span></span></td><td class="num">${fmtInt(s.games)}</td><td class="num">${fmtInt(s.wins)}</td><td class="num"><strong>${pct(s.wins, s.games)}</strong></td>
+        <td class="hide-m" style="width:18%"><div class="bar"><i style="width:${s.rate * 100}%"></i></div></td>
+        ${withScore ? `<td class="num hide-m">${fmtDec(s.avg)}</td><td class="num hide-m">${s.best === null ? "—" : fmtDec(s.best)}</td>` : ""}
+        <td class="hide-m">${fmtDate(s.last)}</td></tr>`).join("")}</tbody></table></div>
       ${state.sort === "rate" && rows.some(below) ? `<p class="note">In grigio chi ha meno di ${minGames} partite: è in fondo anche con una % alta.</p>` : ""}`;
   }
 
@@ -357,7 +380,7 @@
     if (!top.length) return '<p class="muted">Servono più partite per il podio.</p>';
     const order = [1, 0, 2].filter(i => top[i]);
     return `<div class="podium" style="--c:${color}">${order.map(i => `<div class="pod p${i + 1}">
-      <div class="who">${esc(top[i].name)}</div><div class="rate">${pct(top[i].wins, top[i].games)}</div><div class="pc">${top[i].wins} su ${top[i].games}</div>
+      ${avatar(top[i].name)}<div class="who">${esc(top[i].name)}</div><div class="rate">${pct(top[i].wins, top[i].games)}</div><div class="pc">${top[i].wins} su ${top[i].games}</div>
       <div class="step">${["🥇", "🥈", "🥉"][i]}</div></div>`).join("")}</div>
       <p class="note">Miglior % di vittorie, minimo ${minGames} partite.</p>`;
   }
@@ -455,11 +478,11 @@
   }
 
   function playsTable(list) {
-    return `<div class="table-wrap"><table><thead><tr><th>Data</th><th>Giocatori (punti)</th><th>Vincitore</th><th>Luogo</th></tr></thead><tbody>
+    return `<div class="table-wrap"><table><thead><tr><th>Data</th><th>Giocatori (punti)</th><th class="hide-m">Vincitore</th><th class="hide-m">Luogo</th></tr></thead><tbody>
       ${list.map(p => `<tr><td><a href="https://boardgamegeek.com/play/details/${p.id}" target="_blank" rel="noopener">${fmtDate(p.date)}</a>${qty(p) > 1 ? ` <span class="muted">×${qty(p)}</span>` : ""}</td>
         <td class="wrapcell">${p.players.map(pl => `<span class="${pl.win ? "win" : ""}">${esc(pl.name)}${pl.score !== "" ? ` <span class="muted">${esc(pl.score)}</span>` : ""}</span>`).join(", ")}</td>
-        <td>${p.players.some(pl => pl.win) ? "🏆 " + esc(p.players.filter(pl => pl.win).map(pl => pl.name).join(" & ")) : '<span class="muted">—</span>'}</td>
-        <td>${esc(p.location) || '<span class="muted">—</span>'}</td></tr>`).join("")}</tbody></table></div>`;
+        <td class="hide-m">${p.players.some(pl => pl.win) ? "🏆 " + esc(p.players.filter(pl => pl.win).map(pl => pl.name).join(" & ")) : '<span class="muted">—</span>'}</td>
+        <td class="hide-m">${esc(p.location) || '<span class="muted">—</span>'}</td></tr>`).join("")}</tbody></table></div>`;
   }
 
   /* ---------- coppie ---------- */
@@ -497,8 +520,8 @@
     });
     const minPair = 3;
     const rr = [...rank.values()].map(r => ({ ...r, rate: r.wins / r.games })).sort((a, b) => ((b.games >= minPair) - (a.games >= minPair)) || b.rate - a.rate || b.games - a.games);
-    $("#pairRank").innerHTML = rr.length ? `<div class="table-wrap" style="--c:${c}"><table><thead><tr><th>Coppia</th><th class="num">Partite</th><th class="num">Vittorie</th><th class="num">% vitt.</th><th></th><th>Ultima</th></tr></thead><tbody>
-      ${rr.map((r, i) => `<tr class="${r.games < minPair ? "dim" : ""}"><td>${r.games < minPair ? '<span class="rank">–</span>' : ["🥇", "🥈", "🥉"][i] || `<span class="rank">${i + 1}</span>`} ${esc(r.k)}</td><td class="num">${fmtInt(r.games)}</td><td class="num">${fmtInt(r.wins)}</td><td class="num"><strong>${pct(r.wins, r.games)}</strong></td><td style="width:18%"><div class="bar"><i style="width:${(r.wins / r.games) * 100}%"></i></div></td><td>${fmtDate(r.last)}</td></tr>`).join("")}
+    $("#pairRank").innerHTML = rr.length ? `<div class="table-wrap" style="--c:${c}"><table><thead><tr><th>Coppia</th><th class="num"><span class="hide-m">Partite</span><span class="only-m">P.</span></th><th class="num"><span class="hide-m">Vittorie</span><span class="only-m">V.</span></th><th class="num"><span class="hide-m">% vitt.</span><span class="only-m">%</span></th><th class="hide-m"></th><th class="hide-m">Ultima</th></tr></thead><tbody>
+      ${rr.map((r, i) => `<tr class="${r.games < minPair ? "dim" : ""}"><td>${r.games < minPair ? '<span class="rank">–</span>' : ["🥇", "🥈", "🥉"][i] || `<span class="rank">${i + 1}</span>`} ${esc(r.k)}</td><td class="num">${fmtInt(r.games)}</td><td class="num">${fmtInt(r.wins)}</td><td class="num"><strong>${pct(r.wins, r.games)}</strong></td><td class="hide-m" style="width:18%"><div class="bar"><i style="width:${(r.wins / r.games) * 100}%"></i></div></td><td class="hide-m">${fmtDate(r.last)}</td></tr>`).join("")}
       </tbody></table></div><p class="note">Ordinata per % di vittorie; in grigio le coppie con meno di ${minPair} partite.</p>` : '<p class="muted">Nessuna partita con coppie riconoscibili.</p>';
 
     const pick = state.pick.filter(Boolean);

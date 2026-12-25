@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Statistiche Partite BGG</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
@@ -21,8 +21,8 @@
     </div>
     <div class="actions">
       <select id="yearSel" class="btn" aria-label="Anno"></select>
-      <button class="btn" id="pubBtn" hidden title="Torna ai dati pubblicati su GitHub">Dati pubblicati</button>
-      <label class="btn" title="Carica uno o più file XML della BGG XML API2 (plays)">
+      <button class="btn" id="pubBtn" hidden title="Torna ai dati pubblicati su GitHub"><span class="hide-m">Dati pubblicati</span><span class="only-m">↺</span></button>
+      <label class="btn hide-m" title="Carica uno o più file XML della BGG XML API2 (plays)">
         Importa XML
         <input type="file" id="xmlInput" accept=".xml,text/xml" multiple hidden>
       </label>
@@ -39,6 +39,14 @@
   </section>
   <section id="view"></section>
 </main>
+
+<nav class="bottom-nav" id="bottomNav" aria-label="Navigazione"></nav>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-panel" role="dialog" aria-label="Scegli un gioco">
+    <div class="sheet-head"><strong>Scegli un gioco</strong><button class="sheet-close btn" aria-label="Chiudi">✕</button></div>
+    <div class="sheet-grid" id="sheetGrid"></div>
+  </div>
+</div>
 
 <footer class="wrap foot">Dati da BoardGameGeek · le partite con quantità &gt; 1 contano più volte · le partite incomplete sono escluse</footer>
 
