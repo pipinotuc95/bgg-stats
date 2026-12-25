@@ -181,3 +181,20 @@ th.sortable:hover, th.sortable.on { color: var(--text); }
 tr.dim td { color: var(--muted); }
 tr.dim .bar i { opacity: .45; }
 select.btn { width: auto; padding-right: 28px; }
+
+/* filtro giocatori */
+.pfilter { padding: 14px 18px; }
+.pf-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.pf-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tog { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; font-weight: 600; cursor: pointer; }
+.tog.off { color: var(--muted); cursor: default; }
+.tog input { accent-color: var(--c, var(--accent)); width: 16px; height: 16px; }
+.chips-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.pchip { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; font-size: .85rem; font-weight: 600;
+  padding: 5px 10px; border-radius: 999px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.pchip:hover { border-color: var(--c, var(--accent)); }
+.pchip .n { font-size: .72rem; color: var(--muted); font-weight: 600; }
+.pchip.on { background: var(--c, var(--accent)); border-color: var(--c, var(--accent)); color: #fff; }
+.pchip.on .n { color: rgba(255,255,255,.85); }
+.pfilter details { margin-top: 8px; }
+.pfilter summary { cursor: pointer; color: var(--muted); font-size: .85rem; font-weight: 600; margin-bottom: 6px; }

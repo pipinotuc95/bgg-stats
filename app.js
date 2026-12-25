@@ -16,7 +16,7 @@
   const monthLabel = k => { const [y, m] = k.split("-"); return `${MONTHS[+m - 1]} ${y.slice(2)}`; };
 
   let CONFIG, DATA, charts = [];
-  const state = { tab: "overview", pairGame: null, pick: ["", "", "", ""], year: "", sort: "rate" };
+  const state = { tab: "overview", pairGame: null, pick: ["", "", "", ""], year: "", sort: "rate", players: [], together: false };
   try { Object.assign(state, JSON.parse(localStorage.getItem("bggstats") || "{}")); } catch (e) {}
   const save = () => { try { localStorage.setItem("bggstats", JSON.stringify(state)); } catch (e) {} };
 
@@ -117,6 +117,11 @@
 
   /* ---------- calcoli ---------- */
   const plays = key => DATA.plays.filter(p => (!key || p.game === key) && !p.incomplete && qty(p) > 0 && (!state.year || p.date.startsWith(state.year)));
+  /* filtro giocatori: chi mostrare in classifiche/podio/grafici; con "together" solo le partite con tutti i giocatori scelti */
+  const selSet = () => new Set(state.players || []);
+  const showP = name => { const s = selSet(); return !s.size || s.has(name); };
+  const togetherOn = () => state.together && selSet().size >= 2;
+  const scope = list => togetherOn() ? list.filter(p => [...selSet()].every(n => p.players.some(pl => pl.name === n))) : list;
   const periodo = () => state.year ? `nel ${state.year}` : "negli ultimi 12 mesi";
   const calTitle = () => state.year ? `Calendario ${state.year}` : "Calendario degli ultimi 12 mesi";
   // quantità 0 = partita di un'espansione già contata nella partita del gioco base: non conta
@@ -218,6 +223,14 @@
     if (state.tab === "overview") renderOverview(v);
     else if (state.tab === "pairs") renderPairs(v);
     else renderGame(v, state.tab);
+    const keep = () => { save(); const y = scrollY; render(); scrollTo(0, y); };
+    v.querySelectorAll(".pchip[data-p]").forEach(b => b.onclick = () => {
+      const nm = b.dataset.p, set = selSet();
+      set.has(nm) ? set.delete(nm) : set.add(nm);
+      state.players = [...set]; if (set.size < 2) state.together = false; keep();
+    });
+    $("#pfClear")?.addEventListener("click", () => { state.players = []; state.together = false; keep(); });
+    $("#pfTogether")?.addEventListener("change", e => { state.together = e.target.checked; keep(); });
     v.querySelectorAll("th[data-sort]").forEach(th => th.onclick = () => { state.sort = th.dataset.sort; save(); const y = scrollY; render(); scrollTo(0, y); });
   }
   function go(k) { state.tab = k; save(); render(); window.scrollTo({ top: 0 }); }
@@ -246,13 +259,14 @@
   }
 
   function renderOverview(v) {
-    const all = plays();
+    const cands = playerStats(plays());
+    const all = scope(plays());
     const total = sumQ(all);
     const minutes = all.reduce((a, p) => a + p.length * qty(p), 0);
     const days = new Set(all.map(p => p.date)).size;
     const last12 = state.year ? monthKeys(`${state.year}-01`, `${state.year}-12`) : lastMonths(12);
     const tiles = CONFIG.games.map(g => {
-      const l = plays(g.key), n = sumQ(l), bm = countBy(l, p => p.date.slice(0, 7));
+      const l = scope(plays(g.key)), n = sumQ(l), bm = countBy(l, p => p.date.slice(0, 7));
       const sp = last12.map(k => bm.get(k) || 0), mx = Math.max(1, ...sp);
       const top = playerStats(l).filter(s => s.games >= Math.max(3, Math.ceil(n * .05))).sort((a, b) => b.rate - a.rate)[0];
       return `<button class="card gtile${n ? "" : " zero"}" data-k="${g.key}" style="--c:${gameVar(g.key)}">
@@ -273,8 +287,9 @@
         <div class="big">${fmtInt(total)}<small>partite</small></div>
         <div class="line">dal ${fmtDate(all[0]?.date)} al ${fmtDate(all[all.length - 1]?.date)}</div>
         <div class="chips"><span class="chip">📅 ${fmtInt(days)} giorni di gioco</span><span class="chip">⏱️ ${fmtMin(minutes)} registrati</span>
-          <span class="chip">👥 ${ps.length} giocatori</span>${fav?.n ? `<span class="chip">${fav.g.icon} più giocato: ${esc(fav.g.label)}</span>` : ""}</div>
+          <span class="chip">👥 ${ps.length} giocatori</span>${togetherOn() ? `<span class="chip">🤝 solo partite con ${esc(state.players.join(", "))}</span>` : ""}${fav?.n ? `<span class="chip">${fav.g.icon} più giocato: ${esc(fav.g.label)}</span>` : ""}</div>
       </section>
+      ${playerFilter(cands, "var(--g1)")}
       <div class="grid g4" style="margin-bottom:16px">${tiles}</div>
       <div class="card"><h2>Partite per mese, per gioco</h2><div class="chart-box"><canvas id="cm"></canvas></div></div>
       <div class="card"><h2>${calTitle()}</h2>${heatmap(all, "var(--g1)")}</div>
@@ -300,9 +315,29 @@
     const ok = s => k !== "rate" || s.games >= minGames;
     return [...stats].sort((a, b) => (ok(b) - ok(a)) || (val(b) - val(a)) || (b.games - a.games));
   }
+  /** Barra per scegliere i giocatori da vedere. cands = giocatori con partite in questa pagina, per numero di partite. */
+  function playerFilter(cands, color) {
+    const sel = selSet();
+    const chip = st => `<button class="pchip${sel.has(st.name) ? " on" : ""}" data-p="${esc(st.name)}" title="${st.games} partite">${esc(st.name)}<span class="n">${st.games}</span></button>`;
+    const top = cands.slice(0, 14), rest = cands.slice(14);
+    const missing = [...sel].filter(nm => !cands.some(st => st.name === nm));
+    return `<div class="card pfilter" style="--c:${color}">
+      <div class="pf-head"><h3 style="margin:0">👥 Giocatori <span class="muted" style="text-transform:none;letter-spacing:0">· ${sel.size ? `${sel.size} scelti` : "tutti (clicca i nomi per sceglierne alcuni)"}</span></h3>
+        <div class="pf-actions">
+          <label class="tog${sel.size < 2 ? " off" : ""}" title="${sel.size < 2 ? "Scegli almeno 2 giocatori" : ""}"><input type="checkbox" id="pfTogether" ${state.together ? "checked" : ""} ${sel.size < 2 ? "disabled" : ""}> solo partite giocate insieme</label>
+          ${sel.size ? `<button class="btn" id="pfClear">Mostra tutti</button>` : ""}
+        </div></div>
+      <div class="chips-row">${top.map(chip).join("")}</div>
+      ${rest.length ? `<details ${rest.some(st => sel.has(st.name)) ? "open" : ""}><summary>+ altri ${rest.length} giocatori</summary><div class="chips-row">${rest.map(chip).join("")}</div></details>` : ""}
+      ${missing.length ? `<p class="note">Scelti ma senza partite qui: ${missing.map(esc).join(", ")}</p>` : ""}
+    </div>`;
+  }
+
   function playersTable(stats, withScore = true, color = "var(--accent)", minGames = 1) {
     if (!stats.length) return '<p class="muted">Nessun giocatore registrato.</p>';
     if (!withScore && ["avg", "best"].includes(state.sort)) state.sort = "rate";
+    stats = stats.filter(s => showP(s.name));
+    if (!stats.length) return '<p class="muted">Nessuno dei giocatori scelti ha partite qui.</p>';
     const rows = sortStats(stats, minGames);
     const below = s => state.sort === "rate" && s.games < minGames;
     const medal = (s, i) => below(s) ? '<span class="rank">–</span>' : ["🥇", "🥈", "🥉"][i] || `<span class="rank">${i + 1}</span>`;
@@ -317,6 +352,7 @@
   }
 
   function podium(stats, minGames, color) {
+    stats = stats.filter(s => showP(s.name));
     const top = stats.filter(s => s.games >= minGames).sort((a, b) => b.rate - a.rate || b.games - a.games).slice(0, 3);
     if (!top.length) return '<p class="muted">Servono più partite per il podio.</p>';
     const order = [1, 0, 2].filter(i => top[i]);
@@ -328,7 +364,13 @@
 
   function renderGame(v, key) {
     const g = gameOf(key), c = gameVar(key), hex = gameHex(key);
-    const l = plays(key);
+    const cands = playerStats(plays(key));
+    const l = scope(plays(key));
+    if (!l.length && cands.length) {
+      v.innerHTML = `<section class="hero" style="--c:${c}" data-icon="${g.icon}"><div class="eyebrow">${g.icon} ${esc(g.label)}</div><div class="big">0<small>partite</small></div>
+        <div class="line">Nessuna partita con tutti i giocatori scelti insieme${state.year ? " nel " + state.year : ""}.</div></section>${playerFilter(cands, c)}`;
+      return;
+    }
     if (!l.length) {
       v.innerHTML = `<section class="hero" style="--c:${c}" data-icon="${g.icon}"><div class="eyebrow">${g.icon} ${esc(g.label)}</div><div class="big">0<small>partite</small></div>
         <div class="line">Nessuna partita trovata con questo nome. Guarda in Panoramica → "Altri giochi registrati su BGG": se c'è il nome giusto, dimmelo.</div></section>`;
@@ -339,7 +381,7 @@
     const minutes = timed.reduce((a, p) => a + p.length, 0);
     const stats = playerStats(l);
     const minGames = Math.max(3, Math.ceil(n * .05));
-    const allScores = l.flatMap(p => p.players.map(pl => ({ name: pl.name, v: pl.v, date: p.date }))).filter(x => x.v !== null && x.v !== undefined);
+    const allScores = l.flatMap(p => p.players.map(pl => ({ name: pl.name, v: pl.v, date: p.date }))).filter(x => x.v !== null && x.v !== undefined && showP(x.name));
     const best = [...allScores].sort((a, b) => b.v - a.v)[0];
     const days = new Set(l.map(p => p.date));
     const maxDay = [...countBy(l, p => p.date)].sort((a, b) => b[1] - a[1])[0];
@@ -355,10 +397,11 @@
         <div class="eyebrow">${g.icon} ${esc(g.label)}${state.year ? " · " + state.year : ""}</div>
         <div class="big">${fmtInt(n)}<small>partite</small></div>
         <div class="line">dal ${fmtDate(l[0].date)} al ${fmtDate(l[l.length - 1].date)}</div>
-        <div class="chips"><span class="chip">📅 ${days.size} giorni</span><span class="chip">👥 ${stats.length} giocatori</span>
+        <div class="chips"><span class="chip">📅 ${days.size} giorni</span><span class="chip">👥 ${stats.length} giocatori</span>${togetherOn() ? `<span class="chip">🤝 solo partite con ${esc(state.players.join(", "))}</span>` : ""}
           ${timed.length ? `<span class="chip">⏱️ ${fmtMin(minutes / timed.length)} a partita</span>` : ""}
           ${isTeam ? `<button class="chip" id="goPairs" style="cursor:pointer;color:inherit;font:inherit;font-weight:600">🤝 Statistiche coppie →</button>` : ""}</div>
       </section>
+      ${playerFilter(cands, c)}
       <div class="kpis">
         ${kpi("🏆", "Punteggio record", best ? fmtDec(best.v) : "—", best ? `${esc(best.name)} · ${fmtDate(best.date)}` : "", c)}
         ${kpi("🔥", "Giornata record", maxDay ? `${maxDay[1]} partite` : "—", maxDay ? fmtDate(maxDay[0]) : "", c)}
@@ -390,7 +433,7 @@
     chart($("#cy"), { type: "bar", data: { labels: ys.map(y => y[0]), datasets: [barDs(ys.map(y => y[1]), hex)] }, options: baseOpts() });
 
     // corsa alle vittorie: vittorie cumulate dei 5 giocatori con più partite
-    const racers = stats.slice(0, 5).map(s => s.name);
+    const racers = (selSet().size ? stats.filter(s => showP(s.name)).slice(0, 8) : stats.slice(0, 5)).map(s => s.name);
     const dates = [...days].sort();
     const cum = racers.map(() => 0), series = racers.map(() => []);
     const winsOn = new Map(); l.forEach(p => p.players.forEach(pl => { if (pl.win) { const k = p.date + "|" + pl.name; winsOn.set(k, (winsOn.get(k) || 0) + qty(p)); } }));
