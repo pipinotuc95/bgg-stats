@@ -1,6 +1,6 @@
 {
  "username": "THE_B",
- "updated": "2026-12-25T14:56:50+00:00",
+ "updated": "2026-12-25T20:42:56+00:00",
  "plays": [
   {
    "id": 80751125,
@@ -26264,6 +26264,98 @@
      "score": "3",
      "win": true,
      "color": "Team 2",
+     "start": ""
+    }
+   ]
+  },
+  {
+   "id": 122524258,
+   "date": "2026-12-25",
+   "quantity": 1,
+   "length": 22,
+   "incomplete": false,
+   "location": "",
+   "game": "briscola",
+   "bggName": "Briscola",
+   "bggId": 11733,
+   "comments": "",
+   "players": [
+    {
+     "name": "THE_B",
+     "username": "",
+     "score": "3",
+     "win": true,
+     "color": "Team 1",
+     "start": "start player"
+    },
+    {
+     "name": "Umberto",
+     "username": "",
+     "score": "1",
+     "win": false,
+     "color": "Team 2",
+     "start": ""
+    },
+    {
+     "name": "Michele C.",
+     "username": "",
+     "score": "3",
+     "win": true,
+     "color": "Team 1",
+     "start": ""
+    },
+    {
+     "name": "Babbo",
+     "username": "",
+     "score": "1",
+     "win": false,
+     "color": "Team 2",
+     "start": ""
+    }
+   ]
+  },
+  {
+   "id": 122539591,
+   "date": "2026-12-25",
+   "quantity": 1,
+   "length": 29,
+   "incomplete": false,
+   "location": "",
+   "game": "tresette",
+   "bggName": "Tressette",
+   "bggId": 183474,
+   "comments": "",
+   "players": [
+    {
+     "name": "Christian",
+     "username": "",
+     "score": "36",
+     "win": false,
+     "color": "Team 2",
+     "start": ""
+    },
+    {
+     "name": "Giulia",
+     "username": "",
+     "score": "47",
+     "win": true,
+     "color": "Team 1",
+     "start": ""
+    },
+    {
+     "name": "Nicola",
+     "username": "",
+     "score": "36",
+     "win": false,
+     "color": "Team 2",
+     "start": ""
+    },
+    {
+     "name": "Nonna Giulia",
+     "username": "",
+     "score": "47",
+     "win": true,
+     "color": "Team 1",
      "start": ""
     }
    ]
