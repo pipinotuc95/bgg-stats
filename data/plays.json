@@ -1,6 +1,6 @@
 {
  "username": "THE_B",
- "updated": "2026-12-25T20:42:56+00:00",
+ "updated": "2026-12-26T01:25:47+00:00",
  "plays": [
   {
    "id": 80751125,
@@ -26356,6 +26356,144 @@
      "score": "47",
      "win": true,
      "color": "Team 1",
+     "start": ""
+    }
+   ]
+  },
+  {
+   "id": 122550900,
+   "date": "2026-12-25",
+   "quantity": 1,
+   "length": 21,
+   "incomplete": false,
+   "location": "",
+   "game": "briscola",
+   "bggName": "Briscola",
+   "bggId": 11733,
+   "comments": "",
+   "players": [
+    {
+     "name": "THE_B",
+     "username": "",
+     "score": "3",
+     "win": true,
+     "color": "Team 1",
+     "start": "start player"
+    },
+    {
+     "name": "Michele C.",
+     "username": "",
+     "score": "3",
+     "win": true,
+     "color": "Team 1",
+     "start": "start player"
+    },
+    {
+     "name": "Umberto",
+     "username": "",
+     "score": "1",
+     "win": false,
+     "color": "Team 2",
+     "start": ""
+    },
+    {
+     "name": "Babbo",
+     "username": "",
+     "score": "1",
+     "win": false,
+     "color": "Team 2",
+     "start": ""
+    }
+   ]
+  },
+  {
+   "id": 122552366,
+   "date": "2026-12-25",
+   "quantity": 1,
+   "length": 17,
+   "incomplete": false,
+   "location": "",
+   "game": "briscola",
+   "bggName": "Briscola",
+   "bggId": 11733,
+   "comments": "",
+   "players": [
+    {
+     "name": "THE_B",
+     "username": "",
+     "score": "1",
+     "win": false,
+     "color": "Team 1",
+     "start": "start player"
+    },
+    {
+     "name": "Michele C.",
+     "username": "",
+     "score": "1",
+     "win": false,
+     "color": "Team 1",
+     "start": ""
+    },
+    {
+     "name": "Umberto",
+     "username": "",
+     "score": "3",
+     "win": true,
+     "color": "Team 2",
+     "start": ""
+    },
+    {
+     "name": "Babbo",
+     "username": "",
+     "score": "3",
+     "win": true,
+     "color": "Team 2",
+     "start": ""
+    }
+   ]
+  },
+  {
+   "id": 122554216,
+   "date": "2026-12-25",
+   "quantity": 1,
+   "length": 20,
+   "incomplete": false,
+   "location": "",
+   "game": "briscola",
+   "bggName": "Briscola",
+   "bggId": 11733,
+   "comments": "",
+   "players": [
+    {
+     "name": "THE_B",
+     "username": "",
+     "score": "1",
+     "win": false,
+     "color": "Team 1",
+     "start": "start player"
+    },
+    {
+     "name": "Michele C.",
+     "username": "",
+     "score": "1",
+     "win": false,
+     "color": "Team 1",
+     "start": ""
+    },
+    {
+     "name": "Umberto",
+     "username": "",
+     "score": "3",
+     "win": true,
+     "color": "Team 2",
+     "start": ""
+    },
+    {
+     "name": "Babbo",
+     "username": "",
+     "score": "3",
+     "win": true,
+     "color": "Team 2",
      "start": ""
     }
    ]
