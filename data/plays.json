@@ -1,6 +1,6 @@
 {
  "username": "THE_B",
- "updated": "2026-12-26T23:49:17+00:00",
+ "updated": "2026-12-27T06:07:24+00:00",
  "plays": [
   {
    "id": 80751125,
@@ -26724,6 +26724,152 @@
      "score": "3",
      "win": true,
      "color": "Team 2",
+     "start": ""
+    }
+   ]
+  },
+  {
+   "id": 122630260,
+   "date": "2026-12-27",
+   "quantity": 1,
+   "length": 13,
+   "incomplete": false,
+   "location": "",
+   "game": "tresette",
+   "bggName": "Tressette",
+   "bggId": 183474,
+   "comments": "",
+   "players": [
+    {
+     "name": "THE_B",
+     "username": "",
+     "score": "16",
+     "win": false,
+     "color": "Team 1",
+     "start": "start player"
+    },
+    {
+     "name": "Christian",
+     "username": "",
+     "score": "16",
+     "win": false,
+     "color": "Team 1",
+     "start": ""
+    },
+    {
+     "name": "Nicola",
+     "username": "",
+     "score": "41",
+     "win": true,
+     "color": "Team 2",
+     "start": ""
+    },
+    {
+     "name": "Giulia",
+     "username": "",
+     "score": "41",
+     "win": true,
+     "color": "Team 2",
+     "start": ""
+    }
+   ]
+  },
+  {
+   "id": 122631325,
+   "date": "2026-12-27",
+   "quantity": 1,
+   "length": 19,
+   "incomplete": false,
+   "location": "",
+   "game": "briscola",
+   "bggName": "Briscola",
+   "bggId": 11733,
+   "comments": "",
+   "players": [
+    {
+     "name": "THE_B",
+     "username": "",
+     "score": "3",
+     "win": true,
+     "color": "Team 1",
+     "start": "start player"
+    },
+    {
+     "name": "Christian",
+     "username": "",
+     "score": "3",
+     "win": true,
+     "color": "Team 1",
+     "start": ""
+    },
+    {
+     "name": "Nicola",
+     "username": "",
+     "score": "1",
+     "win": false,
+     "color": "Team 2",
+     "start": ""
+    },
+    {
+     "name": "Giulia",
+     "username": "",
+     "score": "1",
+     "win": false,
+     "color": "Team 2",
+     "start": ""
+    }
+   ]
+  },
+  {
+   "id": 122633480,
+   "date": "2026-12-27",
+   "quantity": 1,
+   "length": 35,
+   "incomplete": false,
+   "location": "",
+   "game": "take5",
+   "bggName": "Take 5",
+   "bggId": 432,
+   "comments": "",
+   "players": [
+    {
+     "name": "THE_B",
+     "username": "",
+     "score": "61",
+     "win": false,
+     "color": "",
+     "start": "start player"
+    },
+    {
+     "name": "Christian",
+     "username": "",
+     "score": "67",
+     "win": false,
+     "color": "",
+     "start": ""
+    },
+    {
+     "name": "Nicola",
+     "username": "",
+     "score": "48",
+     "win": true,
+     "color": "",
+     "start": ""
+    },
+    {
+     "name": "Giulia",
+     "username": "",
+     "score": "77",
+     "win": false,
+     "color": "",
+     "start": ""
+    },
+    {
+     "name": "Andrea",
+     "username": "",
+     "score": "77",
+     "win": false,
+     "color": "",
      "start": ""
     }
    ]
